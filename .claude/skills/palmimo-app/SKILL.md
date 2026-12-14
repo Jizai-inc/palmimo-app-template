@@ -10,6 +10,9 @@ description: このリポジトリの Palmimo アプリ（Palmimo Portal から�
 `palmimo.toml` の書き方の正本は [マニフェストの仕様](https://github.com/Jizai-inc/palmimo-devkit/blob/main/doc/reference/app-manifest.md)。
 このスキルは、エージェントが手を動かす部分の順序と、黙って壊れやすい点だけを持つ。
 
+マニフェストのファイル名は、既定の `palmimo.toml` か、1 つのディレクトリに複数のアプリを置くときの `palmimo.<variant>.toml`。
+以下で `palmimo.toml` と書いた箇所は、そのアプリのマニフェストに読み替える。`palmimo.toml` 以外にしたときは、Portal で入れるとき（「マニフェストファイル」の欄）と apps.palmimo.dev に登録するときに、そのファイル名を指定してもらう。
+
 ## 1. Python プロジェクトにする（`pyproject.toml` が無いときだけ）
 
 ```bash
