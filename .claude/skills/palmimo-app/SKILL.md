@@ -47,21 +47,31 @@ uv run python main.py <command の引数>
 ## 5. 端末に反映する
 
 push・タグはリポジトリの外に出る操作なので、実行する前にユーザーに確かめる。
+どの入れ方か（GitHub から / zip で）分からなければ、先にユーザーに聞く。
 
-1. `pyproject.toml`・`uv.lock`・`.python-version` も含めてコミットし、push する。`.venv/` はコミットしない。
-2. タグで入れている（または apps.palmimo.dev にタグで登録している）なら、新しいタグを作って push する。
+1. `pyproject.toml`・`uv.lock`・`.python-version` も含めてコミットする。`.venv/` はコミットしない。
+2. 入れ方で分かれる:
+   - **GitHub から入れている**: push する。タグで入れている（または apps.palmimo.dev にタグで登録している）なら、新しいタグも作って push する。
 
-   ```bash
-   git tag v0.2.0
-   git push origin v0.2.0
-   ```
+     ```bash
+     git push
+     git tag v0.2.0
+     git push origin v0.2.0
+     ```
 
+   - **zip で入れている**: push しても端末は変わらない。コミットしたファイルだけで zip を作る（`.venv/` を入れない）。`palmimo.toml` は zip の直下に置く。
+
+     ```bash
+     git archive -o my-app.zip HEAD
+     ```
+
+     `palmimo.toml` がサブディレクトリにあるときは、`git archive -o my-app.zip HEAD:<サブディレクトリ>` でそのディレクトリを直下にする。
 3. Portal・apps.palmimo.dev での操作（インストール・更新・タグの切り替え・版の追加）はユーザーが画面で行う。README の該当する節を案内する:
    - 初めて入れる: README「2. DevKit へのインストール（アップロード）」
-   - 更新する: README「4. アップデート」
+   - 更新する: README「4. アップデート」。zip で入れたアプリは更新できず、削除して入れ直す（パラメータなどの設定は消えるので控えてもらう）
 
 ## 黙って壊れる点
 
 - アプリのディレクトリにシンボリックリンクを置かない。Portal は、git から入れるアプリにシンボリックリンクが 1 つでもあると入れない。スキルを入れるツール（`npx skills add` など）が張るリンクも含む。
 - `uv.lock` を更新したらコミットする。古い lock のままだと、手元で動いても端末では依存が足りない。
-- `palmimo.toml` がリポジトリの直下に無いときは、Portal で入れるときに「サブディレクトリ」を指定する必要がある。動かしたら、ユーザーにそのことを伝える。
+- `palmimo.toml` をリポジトリの直下から動かしたら、ユーザーに伝える。GitHub から入れるときは「サブディレクトリ」の指定が要り、zip は上のとおりそのディレクトリを直下にして作り直す。
