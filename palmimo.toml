@@ -5,6 +5,8 @@ schema = 1
 
 # アプリ名。英小文字・数字・ハイフン（先頭は英字、40 文字まで）。
 # 端末上の ID は「<入れた場所>.<name>」になる（GitHub なら owner 名、zip なら zip）。
+# ID は端末に入れたときに決まり、後でここを変えて更新しても変わらない。
+# apps.palmimo.dev に登録したアプリのアプリ名も、登録時の name のまま変わらない。
 name = "my-app"
 description = "Palmimo アプリのテンプレート。Portal で設定した値をログに出します。"
 
