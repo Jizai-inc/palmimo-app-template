@@ -10,6 +10,8 @@ Palmimo DevKit で動かすアプリのテンプレートです。Palmimo Portal
 | `palmimo.toml` | Portal がアプリを一覧に出し、設定フォームを作り、起動するための定義（マニフェスト） |
 | `main.py` | サンプル。Portal で設定した値をログに出すだけで、ハードウェアには触りません |
 | `.gitignore` | `.venv/` などをコミットしないための設定 |
+| `.claude/skills/palmimo-app/` | Claude Code などのエージェント向けの開発手順（スキル）。`AGENTS.md` からも指しています |
+| `AGENTS.md` | Codex など、スキルを読まないエージェント向けの入口 |
 
 `pyproject.toml` と `uv.lock` はあえて入れていません。手順 2 で `uv init` と `uv add` を実行して作ると、
 その時点の最新の palmimo-sdk が入ります。
