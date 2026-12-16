@@ -10,6 +10,8 @@ Palmimo DevKit で動かすアプリのテンプレートです。Palmimo Portal
 | `palmimo.toml` | Portal がアプリを一覧に出し、設定フォームを作り、起動するための定義（schema 2 のマニフェスト）。顔ディスプレイのアセット宣言例も含みます |
 | `main.py` | サンプル。Portal で設定した値をログに出すだけで、ハードウェアには触りません |
 | `.gitignore` | `.venv/` などをコミットしないための設定 |
+| `.claude/skills/palmimo-app/` | Claude Code などのエージェント向けの開発手順（スキル）。`AGENTS.md` からも指しています |
+| `AGENTS.md` | Codex など、スキルを読まないエージェント向けの入口 |
 
 `pyproject.toml` と `uv.lock` はあえて入れていません。手順 2 で `uv init` と `uv add` を実行して作ると、
 その時点の最新の palmimo-sdk が入ります。
@@ -57,6 +59,7 @@ uv run python main.py --message "テスト" --repeat 2
 1. `palmimo.toml` の `name` と `description` を自分のアプリに合わせて書き換えます。
    - `name` は英小文字・数字・ハイフンで 40 文字まで（先頭は英字）です。
    - 端末上のアプリ ID は `<入れた場所>.<name>` になります。GitHub から入れたときの「入れた場所」は owner 名、zip なら `zip` です。
+   - アプリ ID は端末に入れたときに決まり、後で `name` を変えて更新しても変わりません。[apps.palmimo.dev](https://apps.palmimo.dev) に登録したアプリのアプリ名も、登録時の `name` のまま変わりません。
 2. `main.py` を書き換えます。`palmimo_sdk` の使い方は [palmimo-devkit のドキュメント](https://github.com/Jizai-inc/palmimo-devkit/tree/main/doc)を参照してください。
 3. 必要なら `palmimo.toml` を書き換えます。
    - `command`: 起動するコマンド。アプリのディレクトリで `uv run` を通して実行されます。
