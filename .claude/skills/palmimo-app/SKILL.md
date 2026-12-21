@@ -17,9 +17,10 @@ description: このリポジトリの Palmimo アプリ（Palmimo Portal から�
 
 ```bash
 uv init --app --python 3.13
-uv add palmimo-sdk
+uv add "palmimo-sdk>=0.2"
 ```
 
+- palmimo-sdk は 0.2 以降が要る。版を付けずに `uv add palmimo-sdk` とすると、0.2 より前の版が入ることがある。
 - `--python 3.13` は DevKit に入っている Python の版。ほかの版にすると、Portal が初回のインストールでその版を取りに行き、時間がかかる。
 - 依存は `uv add <package>` で足す。`pip install` は使わない（Portal は `uv.lock` どおりに入れるので、lock に載らない依存は端末に入らない）。
 
@@ -27,9 +28,11 @@ uv add palmimo-sdk
 
 項目と規則は仕様を読んでから書く。ここでは間違えやすい点だけ:
 
+- `schema = 2` のマニフェストは、Portal 0.4.0 以降でしか入らない。古い Portal は「新しい版が必要」として断る。
 - `name` は英小文字・数字・ハイフン（先頭は英字、40 文字まで）。端末上の ID は入れたときに決まり、後で `name` を変えても変わらない。apps.palmimo.dev に登録したあとは、サイトのアプリ名も変わらない。名前を決める前に、ユーザーに確かめる。
 - `command` は配列で書く（シェルを通さない）。`{param}` は `[params.*]` の値に置き換わる。ただし `bool` の `{param}` は値にならない: 要素の全体を `{param}` だけにし、true なら `flag` に置き換わり、false なら要素ごと消える（`"--x={verbose}"` のように混ぜると検証で落ちる）。
 - サーボ・顔の表示は `motor_display`、カメラは `camera`、マイク・スピーカーは `audio` を `devices` に宣言する。宣言しないデバイスはアプリから開けない。
+- 顔ディスプレイに自分の絵やアニメーション（Lottie・GIF・PNG・JPEG）を出すときは、ファイルをリポジトリに置き、`[assets.<name>]` に `file`（アプリのディレクトリからの相対パス。`..` とシンボリックリンクは不可）と `description` を宣言する。`devices` には `motor_display` が要る。Portal はインストールのときに変換し、変換できなければインストールは失敗する。書き方は README の「顔ディスプレイにアセットを出す」。
 - API キーなどの秘密は `[params.*]` ではなく `[env.*]` に宣言する。値はユーザーが Portal の「環境変数」画面で入れる。値をリポジトリに書かない。
 
 ## 3. `main.py` を書く
@@ -37,6 +40,7 @@ uv add palmimo-sdk
 - `palmimo_sdk` の使い方は [palmimo-devkit のドキュメント](https://github.com/Jizai-inc/palmimo-devkit/tree/main/doc)を読む。
 - `[params.*]` の値は `command` 経由でコマンドライン引数として届く。`[env.*]` の値は環境変数として届く。
 - 端末上のアプリ ID は環境変数 `PALMIMO_APP_ID` に入る（Portal の外で動かすと無い）。
+- 宣言したアセットの ID は `<PALMIMO_APP_ID>/<name>`。`FaceDisplay` の `play(id, hold_ms=None)` で再生する。標準アセット（`palmimo/happy` など）は宣言なしで再生できる。
 - 標準出力・標準エラーは Portal の「ログ」画面にそのまま出る。
 
 ## 4. 手元で確かめる

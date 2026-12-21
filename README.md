@@ -41,11 +41,11 @@ cd <repo>
 
 ```bash
 uv init --app --python 3.13
-uv add palmimo-sdk
+uv add "palmimo-sdk>=0.2"
 ```
 
 - `uv init` は `pyproject.toml` と `.python-version` を作ります。テンプレートの `main.py`・`README.md`・`.gitignore` は上書きされません。
-- `uv add palmimo-sdk` で最新の palmimo-sdk が入り、`uv.lock` ができます。
+- `uv add "palmimo-sdk>=0.2"` で palmimo-sdk 0.2 以降が入り、`uv.lock` ができます。
 - `--python 3.13` は DevKit に入っている Python の版です。別の版を指定すると、Portal がインストール時にその版の Python を取得するので、初回のインストールに時間がかかります。
 
 手元で動かしてみます。
